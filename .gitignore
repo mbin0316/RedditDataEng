@@ -1,0 +1,12 @@
+logs/
+**/logs/**
+logs/scheduler/latest
+data/
+!data/.gitkeep
+*.env
+*.env.*
+airflow.env
+__pycache__/
+*.pyc
+.vscode/
+.idea/

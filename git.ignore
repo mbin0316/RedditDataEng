@@ -1,0 +1,23 @@
+# Airflow + runtime logs (Windows symlink "latest" causes errors)
+logs/
+**/logs/**
+logs/scheduler/latest
+
+# Local data dumps
+data/
+!data/.gitkeep
+
+# Envs / secrets
+*.env
+*.env.*
+airflow.env
+
+# Python cruft
+__pycache__/
+*.pyc
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
