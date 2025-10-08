@@ -22,6 +22,35 @@ This pipeline simulates a **real-world data integration scenario done by compani
 The goal is to showcase how a  **data engineer** can build a resilient and scalable ETL pipeline combining automation (Airflow), data lakes (S3), transformation engines (Glue), and data warehouses (BigQuery).
 
 ---
+## How to Run This Project
+🧩 Prerequisites
+
+Ensure you have:
+
+Python 3.9+
+
+Docker + Docker Compose (for Airflow)
+
+AWS account with S3 & Glue access
+
+Google Cloud project with BigQuery enabled
+
+Reddit API credentials (client_id, client_secret, user_agent)
+
+⚙️Setup Environment
+# Clone this repository
+git clone https://github.com/<your-username>/RedditDataEng.git
+cd RedditDataEng
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+---
+
+
 
 ## 🛠️ Stack Framework
 
