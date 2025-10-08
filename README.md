@@ -1,6 +1,5 @@
 # Reddit Data Engineering Pipeline 
-👨‍💻 Author
-Mohamad Akmal bin Mohamed Abu Bakar
+
 **End-to-End ETL: Reddit → Airflow → AWS S3 → AWS Glue → Athena → BigQuery**
 
 ---
