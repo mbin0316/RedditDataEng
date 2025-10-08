@@ -1,24 +1,29 @@
-Reddit Data Engineering Pipeline
+# Reddit Data Engineering Pipeline  
+**End-to-End ETL: Reddit → Airflow → AWS S3 → AWS Glue → Athena → BigQuery**
 
-End-to-End ETL: Reddit → Airflow → AWS S3 → AWS Glue → Athena → BigQuery
+---
 
-📘 Project Overview
+## 📘 Project Overview
+This project demonstrates a **production-grade data engineering pipeline** that automates the full **ETL (Extract, Transform, Load)** lifecycle using a combination of **Apache Airflow**, **AWS**, and **Google Cloud Platform**.
 
-This project demonstrates a production-style data engineering pipeline that:
+It extracts Reddit posts through the Reddit API, stages and transforms the data in AWS, and finally loads the curated dataset into BigQuery for advanced analytics and dashboarding.
 
-1. Extracts Reddit posts using PRAW (Reddit API).
+---
 
-2. Processes and saves the data as CSV locally through Airflow.
+## Project Description
+This pipeline simulates a **real-world data integration scenario done by companies**, designed to:
 
-3. Uploads the CSV to AWS S3 (Data Lake).
+- Extract top posts from Reddit using **PRAW (Python Reddit API Wrapper)**.  
+- Store the raw data in an **Amazon S3 Data Lake**.  
+- Perform scalable transformations and data quality checks using **AWS Glue (PySpark)**.  
+- Validate and query the processed data via **Amazon Athena**.  
+- Load the final curated dataset into **Google BigQuery** for business intelligence or visualization tools.
 
-4. Transforms and validates it using AWS Glue (PySpark).
+The goal is to showcase how a  **data engineer** can build a resilient and scalable ETL pipeline combining automation (Airflow), data lakes (S3), transformation engines (Glue), and data warehouses (BigQuery).
 
-5. Query the curated dataset via AWS Athena.
+---
 
-6. Loads the final transformed dataset into Google BigQuery for the usage of further analytics and business intelligence dashboard.
-
-🛠️ Stack Framework
+## 🛠️ Stack Framework
 
 | Layer                | Tool                      | Function                     |
 | -------------------- | ------------------------- | ---------------------------- |
@@ -31,35 +36,30 @@ This project demonstrates a production-style data engineering pipeline that:
 | **Query Engine**     | Amazon Athena             | Ad-hoc SQL over S3           |
 | **Warehouse**        | Google BigQuery           | Final analytics storage      |
 
+---
+
 ## 📂 Project Structure
 
+```text
 RedditDataEng/
-├── dags/ # Airflow DAG definition
-│ └── reddit_dag.py
-├── etls/ # Extract + Load scripts
-│ ├── reddit_etl.py
-│ └── aws_etl.py
-├── pipelines/ # Pipeline orchestration logic
-│ ├── reddit_pipeline.py
-│ └── aws_s3_pipeline.py
-├── glue_jobs/ # AWS Glue PySpark transformation job
-│ └── reddit_glue_job.py
-├── utils/ # Configuration loader and constants
-│ └── constants.py
-├── config/ # Credentials and paths
-│ └── config.conf
-├── screenshots/ # Documentation screenshots
-│ ├── 🪣 S3 buckets (ap-southeast-2).png
-│ ├── 🔥 AWS Glue job run.png
-│ ├── ⚙️ Airflow DAG graph.png
-│ ├── 🔍 Athena query.png
-│ └── 🧠 BigQuery schema.png
-└── README.md # Project documentation
-
-
-
-DAG Tasks
-
-1) reddit_extraction → fetch subreddit posts (via PRAW)
-
-2) s3_upload → push generated CSV to S3 bucket
+├── dags/                        # Airflow DAG definition
+│   └── reddit_dag.py
+├── etls/                        # Extract + Load scripts
+│   ├── reddit_etl.py
+│   └── aws_etl.py
+├── pipelines/                   # Pipeline orchestration logic
+│   ├── reddit_pipeline.py
+│   └── aws_s3_pipeline.py
+├── glue_jobs/                   # AWS Glue PySpark transformation job
+│   └── reddit_glue_job.py
+├── utils/                       # Configuration loader and constants
+│   └── constants.py
+├── config/                      # Credentials and paths
+│   └── config.conf
+├── screenshots/                 # Documentation screenshots
+│   ├── S3 buckets (ap-southeast-2).png
+│   ├── AWS Glue job run.png
+│   ├── Airflow DAG graph.png
+│   ├── Athena query.png
+│   └── BigQuery schema.png
+└── README.md                    # Project documentation
