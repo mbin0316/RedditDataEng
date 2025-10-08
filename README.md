@@ -31,34 +31,32 @@ This project demonstrates a production-style data engineering pipeline that:
 | **Query Engine**     | Amazon Athena             | Ad-hoc SQL over S3           |
 | **Warehouse**        | Google BigQuery           | Final analytics storage      |
 
+## 📂 Project Structure
 
-📂 Project Structure
 RedditDataEng/
-├── dags/
-│   └── reddit_dag.py
-├── etls/
-│   ├── reddit_etl.py
-│   └── aws_etl.py
-├── pipelines/
-│   ├── reddit_pipeline.py
-│   └── aws_s3_pipeline.py
-├── glue_jobs/
-│   └── reddit_glue_job.py
-├── utils/
-│   └── constants.py
-├── config/
-│   └── config.conf
-├── screenshots/
-│   ├── Screenshot 2025-10-08 at 04-27-44 S3 buckets S3 ap-southeast-2.png
-│   ├── Screenshot 2025-10-08 at 05-05-09 Runs - Editor - AWS Glue Studio.png
-│   ├── Screenshot 2025-10-08 at 05-32-07 etl_reddit_pipeline - Grid - Airflow.png
-│   ├── Screenshot 2025-10-08 at 05-59-53 Query editor Athena ap-southeast-2.png
-│   └── Screenshot 2025-10-08 at 06-26-01 BigQuery – My First Project – Google Cloud console.png
-└── README.md
+├── dags/ # Airflow DAG definition
+│ └── reddit_dag.py
+├── etls/ # Extract + Load scripts
+│ ├── reddit_etl.py
+│ └── aws_etl.py
+├── pipelines/ # Pipeline orchestration logic
+│ ├── reddit_pipeline.py
+│ └── aws_s3_pipeline.py
+├── glue_jobs/ # AWS Glue PySpark transformation job
+│ └── reddit_glue_job.py
+├── utils/ # Configuration loader and constants
+│ └── constants.py
+├── config/ # Credentials and paths
+│ └── config.conf
+├── screenshots/ # Documentation screenshots
+│ ├── 🪣 S3 buckets (ap-southeast-2).png
+│ ├── 🔥 AWS Glue job run.png
+│ ├── ⚙️ Airflow DAG graph.png
+│ ├── 🔍 Athena query.png
+│ └── 🧠 BigQuery schema.png
+└── README.md # Project documentation
 
-⚙️ Airflow DAG
 
-The DAG etl_reddit_pipeline automates Reddit extraction → S3 upload.
 
 DAG Tasks
 
