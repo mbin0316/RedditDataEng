@@ -23,6 +23,24 @@ This pipeline simulates a **real-world data integration scenario done by compani
 The goal is to showcase how a  **data engineer** can build a resilient and scalable ETL pipeline combining automation (Airflow), data lakes (S3), transformation engines (Glue), and data warehouses (BigQuery).
 
 ---
+
+##⚙️End-to-End Data Flow Summary
+
+1) Airflow DAG triggers Reddit data extraction.
+
+2) Data is transformed with pandas and stored as CSV/Parquet.
+
+3) Files are uploaded to Amazon S3 (raw).
+
+4) AWS Glue performs further ETL and stores to S3 (transformed dataset).
+
+5) Storage Transfer Service syncs the transformed files from S3 to Google Cloud Storage.
+
+6) BigQuery loads data from GCS into staging tables.
+
+7) SQL transformations refine it into production-curated tables for analytics.
+
+
 ## How to Run This Project
 🧩 Prerequisites
 
@@ -49,6 +67,11 @@ source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
+
+docker-compose build
+docker-compose up -d
+
+$
 ---
 
 
