@@ -1,6 +1,6 @@
 # Reddit Data Engineering Pipeline 
 
-**End-to-End ETL: Reddit → Airflow → AWS S3 → AWS Glue → Athena → BigQuery**
+**End-to-End ETL: Reddit → Airflow → AWS S3 → AWS Glue(Pyspark) → Athena(SQL) → BigQuery(SQL)**
 
 ---
 
@@ -10,6 +10,7 @@ This project demonstrates a **production-grade data engineering pipeline** that 
 It extracts Reddit posts through the Reddit API, stages and transforms the data in AWS, and finally loads the curated dataset into BigQuery for advanced analytics and dashboarding.
 
 ---
+**Reddit–AWS–Pyspark-GoogleCloud Data Engineering Pipeline Overview**
 ![Airflow DAG Graph](images/diagram-export-09-10-2025-7_39_34-am.png)
 
 ## Project Description
@@ -17,7 +18,7 @@ This pipeline simulates a **real-world data integration scenario done by compani
 
 - Extract top posts from Reddit using **PRAW (Python Reddit API Wrapper)**.  
 - Store the raw data in an **Amazon S3 Data Lake**.  
-- Perform scalable transformations and data quality checks using **AWS Glue (PySpark)**.  
+- Perform scalable transformations and data quality checks using **AWS Glue(PySpark)**.  
 - Validate and query the processed data via **Amazon Athena**.  
 - Load the final curated dataset into **Google BigQuery** for business intelligence or visualization tools.
 
