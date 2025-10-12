@@ -28,8 +28,8 @@ The goal is to showcase how a  **data engineer** can build a resilient and scala
 
 ##⚙️End-to-End Data Flow Summary
 
-1) Airflow DAG triggers Reddit data extraction.
-
+1) Airflow DAG triggers Reddit data extraction.      
+![Airflow DAG](images/Screenshot 2025-10-08 at 05-32-07 etl_reddit_pipeline - Grid - Airflow.png)
 2) Data is transformed with pandas and stored as CSV/Parquet.
 
 3) Files are uploaded to Amazon S3 (raw).
