@@ -29,8 +29,8 @@ The goal is to showcase how a  **data engineer** can build a resilient and scala
 ##⚙️End-to-End Data Flow Summary
 
 1) Airflow DAG triggers Reddit data extraction.      
-![Docker Containers](7.png)
-![Airflow DAG](4.png)
+![Docker Containers](images/7.png)
+![Airflow DAG](images/4.png)
 3) Data is transformed with pandas and stored as CSV/Parquet.
 
 4) Files are uploaded to Amazon S3 (raw).
