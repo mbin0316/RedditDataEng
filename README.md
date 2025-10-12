@@ -10,6 +10,7 @@ This project demonstrates a **production-grade data engineering pipeline** that 
 It extracts Reddit posts through the Reddit API, stages and transforms the data in AWS, and finally loads the curated dataset into BigQuery for advanced analytics and dashboarding.
 
 ---
+![Airflow DAG Graph](images/diagram-export-09-10-2025-7_39_34-am.png)
 
 ## Project Description
 This pipeline simulates a **real-world data integration scenario done by companies**, designed to:
