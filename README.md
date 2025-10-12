@@ -29,18 +29,19 @@ The goal is to showcase how a  **data engineer** can build a resilient and scala
 ##⚙️End-to-End Data Flow Summary
 
 1) Airflow DAG triggers Reddit data extraction.      
-![Airflow DAG](images/Screenshot 2025-10-08 at 05-32-07 etl_reddit_pipeline - Grid - Airflow.png)
-2) Data is transformed with pandas and stored as CSV/Parquet.
+![Docker Containers](7.png)
+![Airflow DAG](4.png)
+3) Data is transformed with pandas and stored as CSV/Parquet.
 
-3) Files are uploaded to Amazon S3 (raw).
+4) Files are uploaded to Amazon S3 (raw).
 
-4) AWS Glue performs further ETL and stores to S3 (transformed dataset).
+5) AWS Glue performs further ETL and stores to S3 (transformed dataset).
 
-5) Storage Transfer Service syncs the transformed files from S3 to Google Cloud Storage.
+6) Storage Transfer Service syncs the transformed files from S3 to Google Cloud Storage.
 
-6) BigQuery loads data from GCS into staging tables.
+7) BigQuery loads data from GCS into staging tables.
 
-7) SQL transformations refine it into production-curated tables for analytics.
+8) SQL transformations refine it into production-curated tables for analytics.
 
 
 ## How to Run This Project
