@@ -1,0 +1,26 @@
+FROM n8nio/n8n:latest
+
+USER root
+
+# Install Python and all build dependencies for pandas, numpy, psycopg2, etc.
+RUN apk add --no-cache \
+      python3 py3-pip \
+      build-base \
+      python3-dev \
+      musl-dev \
+      linux-headers \
+      libffi-dev \
+      openssl-dev \
+      postgresql-dev \
+      gfortran \
+      lapack-dev \
+      blas-dev
+
+# Copy and install your requirements
+COPY requirements.txt /opt/etl/requirements.txt
+RUN pip3 install --no-cache-dir --break-system-packages -r /opt/etl/requirements.txt
+
+# Optional cleanup
+RUN apk del build-base python3-dev gfortran lapack-dev blas-dev || true
+
+USER node

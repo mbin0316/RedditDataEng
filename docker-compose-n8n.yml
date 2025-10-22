@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  n8n:
+    build:
+      context: .
+      dockerfile: Dockerfile.n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=changeme
+    volumes:
+      - ./RedditDataEng:/data/RedditDataEng
+      - "C:/Users/Al/RedditDataEng:/data/RedditDataEng"
+      - n8n_data:/home/node/.n8n
+    networks:
+      - project_net
+
+volumes:
+  n8n_data:
+
+networks:
+  project_net:
+    name: reddit_project_net
